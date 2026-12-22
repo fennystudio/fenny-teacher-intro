@@ -18,15 +18,16 @@
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{height:100%;}
+  html{overflow:hidden;}
   body{
     font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
-    background:#241c28;color:var(--ink);overflow:hidden;
+    background:#241c28;color:var(--ink);overflow:hidden;position:fixed;inset:0;
     display:flex;align-items:center;justify-content:center;
   }
   /* ---- 16:9 fixed canvas ---- */
   .deck{
-    position:relative;width:1280px;height:720px;flex:0 0 auto;
-    transform:scale(var(--s,1));transform-origin:center center;
+    position:absolute;left:50%;top:50%;width:1280px;height:720px;
+    transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center;
     border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);
   }
   .slide{
@@ -73,7 +74,7 @@
   .clients .list em{font-style:normal;font-size:12px;color:var(--purple-deep);background:#efe8f8;border-radius:999px;padding:2px 8px;}
   .clients .list em.teach{color:var(--pink-deep);background:#fbe9ef;}
   /* 換頁按鈕 */
-  .pager{position:absolute;right:26px;bottom:14px;z-index:5;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-soft);}
+  .pager{position:fixed;right:18px;bottom:8px;padding:3px 5px;background:rgba(255,255,255,.82);border-radius:999px;touch-action:manipulation;z-index:5;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-soft);}
   .pager button{width:32px;height:32px;border:0;border-radius:50%;background:#fff;color:var(--pink-deep);font-size:18px;line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.14);}
   .pager button:disabled{opacity:.35;cursor:default;}
 </style>
@@ -161,11 +162,12 @@
     </ol>
   </section>
 
+
+</div>
+
   <div class="pager">
     <button id="prev" aria-label="上一頁">‹</button><span id="no">1 / 2</span><button id="next" aria-label="下一頁">›</button>
   </div>
-
-</div>
 
 <script>
   const deck=document.getElementById('deck');
