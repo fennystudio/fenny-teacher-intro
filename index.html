@@ -62,13 +62,27 @@
   .reel{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,1fr);gap:9px;}
   .reel .cell{min-width:0;min-height:0;border-radius:12px;overflow:hidden;background:#efe9f3;box-shadow:0 5px 14px rgba(0,0,0,.07);}
   .reel video,.reel img{width:100%;height:100%;object-fit:cover;display:block;}
+  /* ---- 第二頁：合作單位 ---- */
+  .slide{transition:opacity .35s;}
+  .slide:not(.on){opacity:0;visibility:hidden;pointer-events:none;}
+  .clients{padding:40px 60px 52px;}
+  .clients .list{list-style:none;flex:1;min-height:0;margin-top:18px;padding:14px 24px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(10,1fr);grid-template-columns:repeat(3,auto);column-gap:24px;background:rgba(255,255,255,.78);border-radius:20px;box-shadow:0 10px 28px rgba(158,131,198,.16);}
+  .clients .list li{display:flex;align-items:center;gap:9px;font-size:16px;line-height:1.3;color:var(--ink);white-space:nowrap;border-bottom:1px solid rgba(200,179,226,.35);}
+  .clients .list li:nth-child(10n){border-bottom:0;}
+  .clients .list time{flex:0 0 58px;font-size:14px;font-weight:700;color:var(--pink-deep);font-variant-numeric:tabular-nums;}
+  .clients .list em{font-style:normal;font-size:12px;color:var(--purple-deep);background:#efe8f8;border-radius:999px;padding:2px 8px;}
+  .clients .list em.teach{color:var(--pink-deep);background:#fbe9ef;}
+  /* 換頁按鈕 */
+  .pager{position:absolute;right:26px;bottom:14px;z-index:5;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-soft);}
+  .pager button{width:32px;height:32px;border:0;border-radius:50%;background:#fff;color:var(--pink-deep);font-size:18px;line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.14);}
+  .pager button:disabled{opacity:.35;cursor:default;}
 </style>
 </head>
 <body>
 <div class="deck" id="deck">
 
   <!-- INSTRUCTOR + SHOWREEL -->
-  <section class="slide inst">
+  <section class="slide inst on">
     <div class="left">
       <div class="photo-wrap">
         <div class="ring"></div>
@@ -109,6 +123,48 @@
     </div>
   </section>
 
+  <!-- 合作單位（只放文字，不放客戶 LOGO） -->
+  <section class="slide clients">
+    <div><span class="eyebrow" style="margin-bottom:4px;">合作經驗</span>
+    <h2>團體毛根手作課程合作單位</h2></div>
+    <ol class="list">
+      <li><time>2026.12</time><span>景文科技大學</span><em class="teach">到場授課</em></li>
+      <li><time>2026.11</time><span>永和耕莘醫院</span><em>教材合作</em></li>
+      <li><time>2026.11</time><span>橘青春文化基金會</span><em class="teach">到場授課</em></li>
+      <li><time>2026.11</time><span>燿華電子</span><em class="teach">到場授課</em></li>
+      <li><time>2026.11</time><span>暨大附中</span><em>教材合作</em></li>
+      <li><time>2026.11</time><span>立錡科技 職工福利委員會</span><em class="teach">到場授課</em></li>
+      <li><time>2026.10</time><span>奇羿公關</span><em class="teach">到場授課</em></li>
+      <li><time>2026.10</time><span>勁旺整合行銷</span><em class="teach">到場授課</em></li>
+      <li><time>2026.09</time><span>L'ERBOLARIO 蕾莉歐</span><em>教材合作</em></li>
+      <li><time>2026.09</time><span>築心會所手作美學社</span><em class="teach">到場授課</em></li>
+      <li><time>2026.08</time><span>諾瑪迪廣告設計</span><em class="teach">到場授課</em></li>
+      <li><time>2026.07</time><span>新潤麗蒔社區</span><em class="teach">到場授課</em></li>
+      <li><time>2026.06</time><span>文中資訊</span><em class="teach">到場授課</em></li>
+      <li><time>2026.06</time><span>成大醫院 護理部</span><em class="teach">到場授課</em></li>
+      <li><time>2026.06</time><span>雲林縣林內鄉農會</span><em>教材合作</em></li>
+      <li><time>2026.06</time><span>錸工場</span><em>教材合作</em></li>
+      <li><time>2026.06</time><span>長庚科技大學</span><em class="teach">到場授課</em></li>
+      <li><time>2026.06</time><span>衛生福利部臺北醫院</span><em>教材合作</em></li>
+      <li><time>2026.06</time><span>臺東縣警察局</span><em>教材合作</em></li>
+      <li><time>2026.05</time><span>新竹市政府 勞工及青年處</span><em class="teach">到場授課</em></li>
+      <li><time>2026.04</time><span>國立臺灣師範大學</span><em>教材合作</em></li>
+      <li><time>2026.04</time><span>新竹科學園區實驗中學 雙語部</span><em class="teach">到場授課</em></li>
+      <li><time>2026.04</time><span>新竹縣湖口國中</span><em>教材合作</em></li>
+      <li><time>2026.04</time><span>國立臺中科技大學</span><em>教材合作</em></li>
+      <li><time>2026.04</time><span>新北市立三重商工</span><em>教材合作</em></li>
+      <li><time>2026.04</time><span>嘉義縣以斯帖全人關懷協會</span><em>教材合作</em></li>
+      <li><time>2026.02</time><span>精英電腦</span><em class="teach">到場授課</em></li>
+      <li><time>2026.01</time><span>Kia 上賀汽車</span><em class="teach">到場授課</em></li>
+      <li><time>2026.01</time><span>富采光電</span><em class="teach">到場授課</em></li>
+      <li><time>2025.11</time><span>花蓮縣豐濱鄉公所</span><em>教材合作</em></li>
+    </ol>
+  </section>
+
+  <div class="pager">
+    <button id="prev" aria-label="上一頁">‹</button><span id="no">1 / 2</span><button id="next" aria-label="下一頁">›</button>
+  </div>
+
 </div>
 
 <script>
@@ -118,6 +174,32 @@
     deck.style.setProperty('--s',s);
   }
   window.addEventListener('resize',fit);fit();
+
+  // 換頁：按鈕、鍵盤左右鍵、手機左右滑；網址加 #2 可直接開第二頁
+  const slides=[...document.querySelectorAll('.slide')];
+  let cur=0;
+  function go(n){
+    cur=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,i)=>s.classList.toggle('on',i===cur));
+    document.getElementById('no').textContent=(cur+1)+' / '+slides.length;
+    document.getElementById('prev').disabled=cur===0;
+    document.getElementById('next').disabled=cur===slides.length-1;
+    history.replaceState(null,'',cur?'#'+(cur+1):location.pathname+location.search);
+  }
+  document.getElementById('prev').onclick=()=>go(cur-1);
+  document.getElementById('next').onclick=()=>go(cur+1);
+  window.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key))go(cur+1);
+    if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);
+  });
+  let x0=null;
+  window.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
+  window.addEventListener('touchend',e=>{
+    if(x0===null)return;
+    const d=e.changedTouches[0].clientX-x0;x0=null;
+    if(Math.abs(d)>50)go(cur+(d<0?1:-1));
+  });
+  go((parseInt(location.hash.slice(1),10)||1)-1);
 </script>
 </body>
 </html>
