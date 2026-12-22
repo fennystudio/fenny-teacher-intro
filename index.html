@@ -50,17 +50,29 @@
   p,li{font-size:17px;line-height:1.7;color:var(--ink-soft);}
 
   /* ---- Instructor + showreel (left/right) ---- */
-  .inst{flex-direction:row;gap:46px;align-items:stretch;}
-  .inst .left{flex:0 0 400px;display:flex;flex-direction:column;justify-content:center;}
-  .inst .photo-wrap{position:relative;width:170px;height:170px;margin-bottom:22px;}
+  .inst{flex-direction:row;gap:44px;align-items:stretch;}
+  .inst .left{flex:0 0 640px;display:flex;flex-direction:column;justify-content:center;}
+  .inst .who{display:flex;align-items:center;gap:34px;margin-left:10px;}
+  .inst .who h2{font-size:42px;}
+  .inst .who h3{line-height:1.5;}
+  .inst .photo-wrap{position:relative;flex:0 0 170px;width:170px;height:170px;}
   .inst .photo-wrap img{width:170px;height:170px;object-fit:cover;border-radius:20px;box-shadow:0 14px 34px rgba(158,131,198,.35);}
   .inst .photo-wrap .ring{position:absolute;inset:-10px;border:3px solid var(--purple);border-radius:28px;opacity:.55;}
-  .inst .left ul{list-style:none;margin-top:14px;}
-  .inst .left li{padding-left:28px;position:relative;margin-bottom:11px;font-size:17px;line-height:1.55;color:var(--ink-soft);}
-  .inst .left li::before{content:"🌷";position:absolute;left:0;top:1px;font-size:15px;}
-  .inst .right{flex:1;min-width:0;display:flex;flex-direction:column;padding-top:38px;}
+  .inst .left ul{list-style:none;margin-top:30px;}
+  .inst .left li{padding-left:28px;position:relative;margin-bottom:11px;font-size:18px;line-height:1.5;color:var(--ink-soft);}
+  .inst .left li b{color:var(--ink);}
+  .inst .left li::before{content:"";position:absolute;left:4px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--pink-deep);}
+  .inst .facts{display:flex;gap:14px;margin-top:14px;}
+  .inst .stat,.inst .idea{border-radius:16px;padding:14px 20px;}
+  .inst .stat{flex:0 0 190px;background:#f3e3ec;display:flex;flex-direction:column;justify-content:center;}
+  .inst .stat strong{font-size:34px;line-height:1.15;color:var(--pink-deep);}
+  .inst .stat span{font-size:14px;color:var(--ink-soft);}
+  .inst .idea{flex:1;background:#efe8f8;}
+  .inst .idea strong{font-size:15px;letter-spacing:2px;color:var(--purple-deep);}
+  .inst .idea p{font-size:16px;line-height:1.6;color:var(--ink);}
+  .inst .right{flex:1;min-width:0;display:flex;flex-direction:column;}
   .showreel-label{font-size:15px;letter-spacing:2px;color:var(--pink-deep);font-weight:700;margin-bottom:12px;}
-  .reel{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,1fr);gap:9px;}
+  .reel{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:9px;}
   .reel .cell{min-width:0;min-height:0;border-radius:12px;overflow:hidden;background:#efe9f3;box-shadow:0 5px 14px rgba(0,0,0,.07);}
   .reel video,.reel img{width:100%;height:100%;object-fit:cover;display:block;}
   /* ---- 第二頁：合作單位 ---- */
@@ -85,19 +97,27 @@
   <!-- INSTRUCTOR + SHOWREEL -->
   <section class="slide inst on">
     <div class="left">
-      <div class="photo-wrap">
-        <div class="ring"></div>
-        <img src="assets/instructor.png" alt="講師 林翊婷">
+      <div class="who">
+        <div class="photo-wrap">
+          <div class="ring"></div>
+          <img src="assets/instructor.png" alt="講師 林翊婷">
+        </div>
+        <div>
+          <span class="eyebrow" style="margin-bottom:6px;">講師介紹</span>
+          <h2>林翊婷</h2>
+          <h3>Fenny Studio 創辦人<br>毛根手作花藝講師</h3>
+        </div>
       </div>
-      <span class="eyebrow" style="margin-bottom:6px;">講師介紹</span>
-      <h2>林翊婷</h2>
-      <h3>Fenny Studio｜毛根手作花藝講師</h3>
       <ul>
-        <li>專注毛根手作花藝設計與教學</li>
-        <li>擅長把細膩花型拆成簡單步驟，零基礎也能完成</li>
-        <li>帶領企業團體、親子與社群手作活動經驗豐富</li>
-        <li>理念：用雙手做一朵不凋謝的花，把溫度帶回家</li>
+        <li>曾任<b>職能治療師</b>，具備豐富團體活動帶領與活動設計經驗</li>
+        <li>曾任 <b>iOS 軟體工程師</b>，擅長將複雜製作流程拆解為簡單易懂的教學步驟</li>
+        <li>創立 <b>Fenny Studio 毛根花藝品牌</b>，專注毛根花藝設計、手作教學及客製化課程開發</li>
+        <li>具備<b>企業團體、親子及社群</b>手作活動帶領經驗</li>
       </ul>
+      <div class="facts">
+        <div class="stat"><strong>35,000+</strong><span>Instagram 品牌粉絲</span></div>
+        <div class="idea"><strong>教學理念</strong><p>讓沒有手作基礎的人，也能享受創作的成就感，透過手作為忙碌的生活留下一段療癒時光。</p></div>
+      </div>
     </div>
     <div class="right">
       <div class="showreel-label">🌷 精選毛根手作作品</div>
@@ -114,12 +134,6 @@
         <div class="cell"><video src="assets/reel/10.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
         <div class="cell"><video src="assets/reel/11.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
         <div class="cell"><video src="assets/reel/12.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
-        <div class="cell"><video src="assets/reel/13.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
-        <div class="cell"><video src="assets/reel/14.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
-        <div class="cell"><video src="assets/reel/15.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
-        <div class="cell"><video src="assets/reel/16.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
-        <div class="cell"><video src="assets/reel/17.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
-        <div class="cell"><video src="assets/reel/18.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
       </div>
     </div>
   </section>
